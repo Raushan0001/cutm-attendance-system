@@ -1,0 +1,7 @@
+mvenv/
+__pycache__/
+Attendance/
+*.pyc
+*.h5
+*.caffemodel
+*.xml

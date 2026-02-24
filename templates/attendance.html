@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Today’s Attendance</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f8fafc; margin:0; padding:24px; }
+    h1 { margin:0 0 16px; }
+    a { display:inline-block; margin-bottom:12px; text-decoration:none; background:#4b6bfb; color:#fff; padding:8px 12px; border-radius:8px; }
+    table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; }
+    th, td { padding:12px; border-bottom:1px solid #e2e8f0; text-align:left; }
+    th { background:#4b6bfb; color:#fff; }
+  </style>
+</head>
+<body>
+  <a href="{{ url_for('home') }}">← Back</a>
+  <h1>Today’s Attendance</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Roll</th>
+        <th>Time</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for i in range(l) %}
+      <tr>
+        <td>{{ names[i] }}</td>
+        <td>{{ rolls[i] }}</td>
+        <td>{{ times[i] }}</td>
+        <td>{{ statuses[i] }}</td>
+      </tr>
+      {% endfor %}
+      {% if l == 0 %}
+      <tr><td colspan="4">No attendance yet.</td></tr>
+      {% endif %}
+    </tbody>
+  </table>
+</body>
+</html>
